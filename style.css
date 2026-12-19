@@ -273,3 +273,10 @@ html:has(dialog[open]){overflow:hidden}
 .fieldwork figure:not(:nth-child(2)) img{height:auto;aspect-ratio:4/5}
 .fieldwork figure:nth-child(2) img{height:auto}
 }
+.handover{display:grid;grid-template-columns:1.93fr 1fr;gap:7px;align-self:center}
+.handover .preview{border:0}
+.handover img{height:100%;object-fit:cover}
+.study details+details{margin-top:0}
+.study details>.preview{max-width:660px;margin:4px auto 24px;border:0}
+.study details:last-child{border-bottom:var(--rule)}
+.study .crm .viewer{margin:auto}
