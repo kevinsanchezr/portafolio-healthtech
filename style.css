@@ -222,3 +222,29 @@ details .crm{margin:0;padding:0 0 28px;border:0}
 .elba h4{margin:0 0 18px;line-height:1.25;max-width:25ch}
 .elba p+p{margin-top:16px}
 .elba+.feature{margin-top:36px}
+.ribbon img[alt="Stanford Online"]{filter:url(#remove-paper) grayscale(1)}
+.ribbon span:hover img[alt="Stanford Online"]{filter:url(#remove-paper)}
+.context p{margin:0 0 44px;max-width:60ch}
+.study{border-top:1px solid #333;padding:18px 0 60px}
+.study:last-child{padding-bottom:0}
+.case-index{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#555;letter-spacing:.01em;font-variant-numeric:tabular-nums;margin-bottom:28px}
+.study-content{display:grid;grid-template-columns:1fr 43%;align-items:start;gap:6%}
+.study-content h2{font-size:clamp(32px,3vw,44px)}
+.study-content p{font-size:17px;line-height:1.48;margin:16px 0}
+.study-content .tech{font-size:14px;color:#555}
+.study-content .duo{display:flex;flex-direction:column;gap:10px;max-width:320px;justify-self:center}
+.study-content>.preview{align-self:center}
+.study details{border-bottom:0;margin-top:26px}
+.study summary{font-size:16px;padding:12px 0}
+.study .quote{padding:24px;background:#f5f5f3;border-radius:8px}
+.quote h4{margin:0;line-height:1.15;font-size:24px}
+.quote p{font-size:15px;margin-bottom:0}
+.fieldwork{margin-top:48px}
+@media(max-width:760px){
+.study{padding:14px 0 38px}
+.study:last-child{padding-bottom:0}
+.case-index{margin-bottom:18px}
+.study-content{grid-template-columns:1fr;gap:24px}
+.study-content .duo{max-width:100%}
+.context p{margin-bottom:28px}
+}
