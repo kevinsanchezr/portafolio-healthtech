@@ -110,3 +110,4 @@ h2{font-size:clamp(30px,8vw,42px)}
 header{gap:2vw}
 }
 @media(max-width:360px){header .brand img{display:none}address img{width:24vw}}
+.brand img,.symbol,address img,.identity>img{height:auto}
