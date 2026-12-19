@@ -248,3 +248,28 @@ details .crm{margin:0;padding:0 0 28px;border:0}
 .study-content .duo{max-width:100%}
 .context p{margin-bottom:28px}
 }
+.fieldwork .preview{border:0}
+.fieldwork img{object-fit:cover}
+.fieldwork figure:first-child img{object-position:center 45%}
+html:has(dialog[open]){overflow:hidden}
+#lightbox{width:96vw;max-width:1440px;height:94dvh;max-height:none;padding:0;border:0;background:#151515;color:white;border-radius:10px}
+#lightbox[open]{display:flex;flex-direction:column}
+#lightbox::backdrop{background:#000b}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px}
+.bar strong{margin-right:auto;font-size:15px;font-weight:400}
+.bar button{flex:0 0 42px;height:42px;border-radius:50%;font-size:25px;background:#303030}
+.bar button:hover{background:#494949}
+.bar button:disabled{opacity:.45}
+.bar output{width:48px;text-align:center;margin:0}
+.canvas{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;cursor:zoom-in}
+.canvas.enlarged{cursor:grab}
+.canvas.enlarged:active{cursor:grabbing}
+.canvas img{display:block;object-fit:contain;pointer-events:none;user-select:none}
+@media(max-width:600px){
+#lightbox{height:85dvh}
+.bar{padding:8px;flex-wrap:wrap;justify-content:center}
+.bar strong{width:100%;font-size:14px;text-align:center}
+.fieldwork>div{grid-template-columns:1fr 1fr}
+.fieldwork figure:not(:nth-child(2)) img{height:auto;aspect-ratio:4/5}
+.fieldwork figure:nth-child(2) img{height:auto}
+}
