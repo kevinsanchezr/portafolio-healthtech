@@ -317,3 +317,17 @@ html:has(dialog[open]){overflow:hidden}
  nav a[href="#contact"]{grid-column:1/-1}
  nav a[download],.menu-contact{margin-top:8px;min-height:44px}
 }
+#case-1 .study-content p+p{padding-left:14px;border-left:2px solid #999}
+.adni{display:grid;grid-template-columns:32% 1fr;gap:32px;align-items:center;margin:30px 0}
+.adni small{margin-bottom:10px}
+.adni p{margin:10px 0}
+.adni .preview{background:white;border:0}
+#research .studies{margin:0}
+.studies .secondary{padding:18px 0 0}
+.studies .secondary img{height:78px}
+.studies .secondary h3{font-size:20px;margin-bottom:6px}
+.studies .secondary p{font-size:15px;color:#535353}
+@media(max-width:760px){
+.adni{grid-template-columns:1fr;gap:18px}
+.adni .preview{width:100%;max-width:350px;justify-self:center}
+}
