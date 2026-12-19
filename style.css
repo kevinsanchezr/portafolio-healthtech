@@ -356,10 +356,11 @@ html:has(dialog[open]){overflow:hidden}
  .lab-media .lab img{object-position:50% 22%}
 }
 
-.stage{padding:36px 0;border-bottom:var(--rule)}
-.stage:last-child{border:0;padding-bottom:0}
+.stage{padding:36px 0;border-top:var(--rule)}
+#expertise h2+.stage{margin-top:32px}
+.stage:last-child{padding-bottom:0}
 .stage>small{color:#626262;font-size:14px}
-#expertise .stage h3{margin:6px 0 0;font-size:clamp(28px,2.6vw,36px)}
+#expertise .stage h3{margin:0 0 7px;font-size:clamp(28px,2.6vw,36px)}
 #expertise .stats{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:16px;border:0;line-height:1.1;padding:0;margin-top:24px;font-size:clamp(36px,3.4vw,48px)}
 #expertise .stats small{font-size:15px;line-height:1.32;margin-top:7px;text-wrap:balance}
 @media(max-width:760px){
