@@ -33,7 +33,7 @@ aside span{display:block;margin-top:4px}
 .symbol{display:block;width:48px;margin-bottom:26px}
 h2{font-size:clamp(36px,4vw,58px)}
 article p{max-width:62ch;font-size:clamp(18px,1.6vw,22px);margin:1em 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:var(--rule);margin-top:36px;padding-top:22px;font-size:clamp(36px,4vw,54px);letter-spacing:-.055em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:var(--rule);margin-top:36px;padding-top:22px;font-size:clamp(36px,4vw,54px);letter-spacing:-.055em}
 small{display:block;font-size:15px;letter-spacing:-.02em;color:#525252}
 .project{display:grid;grid-template-columns:48% 47%;gap:5%;align-items:center}
 .project h2,h3{font-size:clamp(30px,2.6vw,40px)}
@@ -355,3 +355,4 @@ html:has(dialog[open]){overflow:hidden}
  .lab-media .lab{height:min(27vw,125px)}
  .lab-media .lab img{object-position:50% 22%}
 }
+@media(max-width:760px){#expertise .stats{grid-template-columns:repeat(2,1fr);gap:20px 14px;font-size:clamp(34px,9vw,42px)}}
