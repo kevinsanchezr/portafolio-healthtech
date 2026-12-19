@@ -9,9 +9,10 @@
 <button lang="ru" aria-label="Русский" value="ru">RU</button>
 <button lang="es" aria-label="Español" value="es">ES</button>
 </div>
-<button aria-expanded="false" aria-controls="links">☰ &nbsp; Menu</button>
-<nav id="links"><a href="#expertise" data-es="Experiencia" data-ru="Опыт">Expertise</a><a href="#work" data-es="Proyectos" data-ru="Проекты">Case studies</a><a href="#research" data-es="Investigación" data-ru="Исследования">Research</a><a href="#about" data-es="Sobre mí" data-ru="Обо мне">About me</a><a href="#contact" data-es="Contacto" data-ru="Контакты">Contact</a><a href="assets/Kevin_Rodriguez_Sanchez_CV_ATS.pdf" download data-es="Descargar CV (PDF) ↓" data-ru="Скачать резюме (PDF) ↓">Download CV (PDF) ↓</a></nav>
+<button aria-expanded="false" aria-controls="links" aria-label="Menu"></button>
+<nav id="links"><a href="#expertise" data-es="Experiencia" data-ru="Опыт">Expertise</a><a href="#work" data-es="Proyectos" data-ru="Проекты">Case studies</a><a href="#research" data-es="Investigación" data-ru="Исследования">Research</a><a href="#about" data-es="Sobre mí" data-ru="Обо мне">About me</a><a href="#contact" data-es="Contacto" data-ru="Контакты">Contact</a><a href="assets/Kevin_Rodriguez_Sanchez_CV_ATS.pdf" download data-es="Descargar CV (PDF) ↓" data-ru="Скачать резюме (PDF) ↓">Download CV (PDF) ↓</a><a class="menu-contact" href="mailto:rodriguezsanchezk077@gmail.com" data-es="Escríbeme ↗" data-ru="Связаться ↗">Get in touch ↗</a></nav>
 <a class="cta" href="mailto:rodriguezsanchezk077@gmail.com" data-es="Escríbeme ↗" data-ru="Связаться ↗">Get in touch ↗</a></header>
+<div id="shade" hidden></div>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
 <filter id="remove-paper" color-interpolation-filters="sRGB">
 <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.84 -2.86 -0.30 3.45 0"/>
@@ -83,10 +84,39 @@
 </dialog>
 <script>
 const menu=document.querySelector('[aria-controls]'),nav=document.querySelector('nav');
-function toggle(open){nav.classList.toggle('visible',open);menu.setAttribute('aria-expanded',open);menu.textContent=(open?'× ':'☰ ')+labels[document.documentElement.lang][open?1:0]}
+const compact=matchMedia('(max-width:1280px)');
+const shade=document.getElementById('shade');
+const destinations=[...nav.querySelectorAll('a[href^="#"]')];
+function toggle(open){
+ open=open && compact.matches;
+ if(open && !nav.classList.contains('visible')){
+  const active=destinations.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=innerHeight*.35).pop();
+  const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+  destinations.forEach(a=>{
+   if(a===(atEnd?destinations.at(-1):active))a.setAttribute('aria-current','location');
+   else a.removeAttribute('aria-current');
+  });
+ }
+ nav.classList.toggle('visible',open);
+ shade.hidden=!open;
+ document.documentElement.classList.toggle('menu-open',open);
+ document.querySelector('main').inert=open;
+ document.querySelector('footer').inert=open;
+ menu.setAttribute('aria-expanded',open);
+ menu.setAttribute('aria-label',labels[document.documentElement.lang][open?1:0]);
+ if(!open)nav.scrollTop=0;
+}
 menu.onclick=()=>toggle(!nav.classList.contains('visible'));
-nav.onclick=()=>toggle(false);
-document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+nav.onclick=e=>{
+ if(!e.target.closest('a') || !compact.matches)return;
+ toggle(false);
+ menu.focus({preventScroll:true});
+};
+shade.onclick=()=>{toggle(false);menu.focus({preventScroll:true})};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape' && nav.classList.contains('visible'))shade.click();
+});
+compact.addEventListener('change',()=>toggle(false));
 const language=document.querySelector('#language');
 const labels={
  en:['Menu','Close','Language','Biomedical Engineer'],
