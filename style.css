@@ -217,3 +217,8 @@ details .crm{margin:0;padding:0 0 28px;border:0}
 .fieldwork img{height:156px}
 .ribbon span{width:135px}
 }
+.feature.elba{margin-top:36px;padding-bottom:34px;border-bottom:var(--rule)}
+.elba .brief{margin:0}
+.elba h4{margin:0 0 18px;line-height:1.25;max-width:25ch}
+.elba p+p{margin-top:16px}
+.elba+.feature{margin-top:36px}
