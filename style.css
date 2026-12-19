@@ -124,3 +124,67 @@ header{gap:2vw}
 .controls span{font-size:13px}
 .portrait{height:auto}
 }
+.brief,.webcase,.duo,.studies,.bio{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.brief{margin-bottom:28px}
+.brief h2{font-size:clamp(30px,3vw,44px);margin-bottom:18px}
+.brief p,.webcase p,.studies p,.bio p,.stories p{margin:0;font-size:clamp(16px,1.3vw,18px);line-height:1.48}
+.feature+.feature{margin-top:64px}
+.feature>.preview{background:var(--paper);padding:3% 7%}
+.webcase{margin:32px 0;align-items:center}
+.webcase h4{margin:0 0 12px;line-height:1.15}
+.webcase .preview{border:none;background:white}
+details{border-block:var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:20px 0;gap:12px;font-size:21px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';margin-left:auto;font-size:26px}
+details[open] summary:after{content:'−'}
+details .crm{margin:0;padding:0 0 28px;border:0}
+.crm h3{display:none}
+.crm .notice{margin-top:0}
+.duo{gap:12px}
+.feature .tech{font-size:14px;color:#555}
+.studies{margin:36px 0 48px}
+.studies>div>img,.studies .preview{display:block;width:100%;height:clamp(260px,24vw,350px);object-fit:contain;padding:12px;background:var(--paper);border-radius:8px;border:none}
+.studies .preview img{height:100%;object-fit:contain}
+.studies h3,.stories h3,.education h3{font-size:clamp(25px,2vw,31px);margin:24px 0 12px}
+#research h4{margin-bottom:18px}
+.bio{margin:28px 0 40px}
+.stories .track{align-items:stretch;border-radius:0}
+.stories figure{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:6%;flex:0 0 100%;margin:0;background:#f4f4f2;scroll-snap-align:start;border-radius:10px;overflow:hidden}
+.stories .preview{border:0;border-radius:0;aspect-ratio:4/5}
+.stories img{height:100%;object-fit:cover}
+.stories .brigade{background:#353942}
+.stories .brigade img{object-fit:contain}
+.stories figcaption{padding:24px 12% 24px 0}
+.stories h3{margin-top:0;font-size:clamp(26px,2.6vw,40px)}
+.stories .controls span{display:none}
+.stories output{margin-right:auto}
+.education{margin-top:56px}
+.ribbon{position:relative;overflow:hidden;margin:22px 0;background:var(--paper);padding:16px 0}
+.ribbon>div,.ribbon>div>div{display:flex;width:max-content}
+.ribbon>div{animation:travel 32s linear infinite}
+.ribbon span{display:grid;place-items:center;width:158px;height:58px;color:#414141;font-weight:bold;font-size:23px;letter-spacing:-.055em}
+.ribbon span:nth-child(2n){font-family:Georgia,serif;font-weight:400}
+.ribbon span:nth-child(4){font-size:19px}
+.ribbon button{position:absolute;right:8px;top:calc(50% - 18px);border-radius:50%;background:white;width:36px;height:36px;border:var(--rule)}
+.ribbon.stopped>div,.ribbon:has(span:hover)>div{animation-play-state:paused}
+@keyframes travel{to{transform:translateX(-50%)}}
+.degree{display:grid;grid-template-columns:24% 1fr;border-top:var(--rule);padding:18px 0;gap:12px;font-size:17px}
+.degree:nth-of-type(3) .degree-title{font-weight:600}
+@media(prefers-reduced-motion:reduce){
+.ribbon{overflow:auto}
+.ribbon>div{animation:none}
+.ribbon>div>div+div,.ribbon button{display:none}
+}
+@media(max-width:760px){
+.brief,.webcase,.duo,.studies,.bio,.stories figure,.degree{grid-template-columns:1fr;gap:16px}
+.webcase{margin:22px 0}
+.webcase .preview{order:1}
+.studies{gap:32px}
+.studies>div>img,.studies .preview{height:300px}
+.stories figure{grid-template-rows:auto 1fr;align-items:start;gap:0}
+.stories .preview{width:100%;aspect-ratio:auto;height:min(94vw,420px)}
+.stories img{object-position:50% 31%}
+.stories figcaption{padding:22px}
+.degree{gap:5px}
+}
