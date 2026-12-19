@@ -18,7 +18,6 @@ header>button{display:none}
 #language button[aria-pressed=true]{background:#101010;color:white}
 #top{background:var(--paper);display:grid;grid-template-columns:52% 44%;gap:32px 4%;padding:clamp(110px,14svh,148px) var(--edge) clamp(44px,5vw,76px)}
 .portrait{grid-area:1/2/3/3;margin:0;align-self:center;justify-self:end;width:min(100%,max(410px,65svh))}
-.portrait img{width:100%;height:auto;display:block;border-radius:12px}
 .fields{font-size:14px;flex-wrap:wrap;color:#454545;margin:6px 0 24px}
 .fields span+span:before{content:'·';padding:0 10px}
 h1,h2,h3,h4{font-weight:400;letter-spacing:-.055em;line-height:1.06;margin:0}
@@ -36,22 +35,17 @@ h2{font-size:clamp(36px,4vw,58px)}
 article p{max-width:62ch;font-size:clamp(18px,1.6vw,22px);margin:1em 0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:var(--rule);margin-top:36px;padding-top:22px;font-size:clamp(36px,4vw,54px);letter-spacing:-.055em}
 small{display:block;font-size:15px;letter-spacing:-.02em;color:#525252}
-.project,.split{display:grid;grid-template-columns:48% 47%;gap:5%;align-items:center}
+.project{display:grid;grid-template-columns:48% 47%;gap:5%;align-items:center}
 .project h2,h3{font-size:clamp(30px,2.6vw,40px)}
 h4{font-size:21px;letter-spacing:-.035em;margin-top:22px}
-.project p,.split p{font-size:17px;line-height:1.45}
+.project p{font-size:17px;line-height:1.45}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px;overscroll-behavior-x:contain}
-.track>div{flex:0 0 100%;display:flex;gap:4px;aspect-ratio:1.14;scroll-snap-align:start;background:var(--paper)}
-.track img{width:calc(50% - 2px);object-fit:cover;height:100%}
-.track .wide{width:100%;object-fit:contain;padding:5%;mix-blend-mode:multiply}
 .controls{gap:8px;margin-top:12px}
 output{margin-right:auto;font-size:14px;font-variant-numeric:tabular-nums}
 .controls button{width:39px;height:39px;border-radius:50%;border:var(--rule);font-size:21px}
 .controls button:hover{background:black;color:white}
 @media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
-.split{margin-top:48px;padding-top:48px;border-top:var(--rule)}
-.split img,.research img{order:-1;width:100%;height:auto;max-height:365px;object-fit:contain;border-radius:8px}
-.split img{background:var(--paper);padding:14px}
+.research img{order:-1;width:100%;height:auto;max-height:365px;object-fit:contain;border-radius:8px}
 .research{margin-bottom:24px}
 .row{display:block;border-top:var(--rule);padding:17px 0;font-size:17px}
 footer{background:var(--paper);padding-bottom:42px}
@@ -91,9 +85,8 @@ html:lang(ru) h1{font-size:min(10vw,60px)}
 .portrait{grid-area:auto;order:1;width:min(100%,405px);justify-self:center}
 address{order:2;justify-content:space-between;flex-direction:row-reverse;font-size:clamp(12px,3.5vw,15px)}
 address img{width:28vw;max-width:140px}
-.project,.split{grid-template-columns:1fr;gap:24px}
-.viewer,.split img,.research img{width:min(100%,425px);justify-self:center}
-.split{margin-top:36px;padding-top:36px}
+.project{grid-template-columns:1fr;gap:24px}
+.research img{width:min(100%,425px);justify-self:center}
 section,footer{padding-block:44px}
 .stats{gap:9px}
 small{font-size:13px;overflow-wrap:anywhere}
@@ -111,3 +104,23 @@ header{gap:2vw}
 }
 @media(max-width:360px){header .brand img{display:none}address img{width:24vw}}
 .brand img,.symbol,address img,.identity>img{height:auto}
+.portrait{aspect-ratio:1;overflow:hidden;border-radius:12px}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;transform:scale(1.10);transform-origin:90% 65%}
+.case{grid-template-columns:51% 44%;align-items:start}
+.preview{display:block;overflow:hidden;border-radius:8px;cursor:zoom-in;background:#faf8f5;border:1px solid #eeeae5}
+.preview img{display:block;width:100%;height:auto}
+.track .preview{flex:0 0 100%;scroll-snap-align:start}
+.track{align-items:center}
+.controls span{font-size:14px;line-height:1.2;color:#555;margin-right:auto}
+.controls output{margin:0 8px 0 0;white-space:nowrap}
+.controls button{flex-shrink:0}
+.crm,.ai{border-top:var(--rule);padding-top:38px;margin-top:42px}
+.crm h3{font-size:26px}
+.crm .notice,.case .tech{font-size:15px;color:#565351}
+.notice{max-width:78ch;margin:10px 0 20px}
+.ai h4{line-height:1.2}
+@media(max-width:760px){
+.case{grid-template-columns:1fr}
+.controls span{font-size:13px}
+.portrait{height:auto}
+}
