@@ -3,17 +3,20 @@
 <title>Kevin Rodríguez Sánchez — Biomedical Engineer</title>
 <link rel="stylesheet" href="style.css">
 <header><a class="brand" href="#top"><img src="assets/logo.png" alt="">Kevin Rodríguez</a>
-<select id="language" aria-label="Language"><option value="en" lang="en">EN</option><option value="es" lang="es">ES</option><option value="ru" lang="ru">RU</option></select>
+<div id="language" role="group" aria-label="Language">
+<button lang="en" aria-label="English" value="en">EN</button>
+<button lang="ru" aria-label="Русский" value="ru">RU</button>
+<button lang="es" aria-label="Español" value="es">ES</button>
+</div>
 <button aria-expanded="false" aria-controls="links">☰ &nbsp; Menu</button>
 <nav id="links"><a href="#expertise" data-es="Experiencia" data-ru="Опыт">Expertise</a><a href="#work" data-es="Proyectos" data-ru="Проекты">Case studies</a><a href="#research" data-es="Investigación" data-ru="Исследования">Research</a><a href="#about" data-es="Sobre mí" data-ru="Обо мне">About me</a><a href="#contact" data-es="Contacto" data-ru="Контакты">Contact</a><a href="assets/Kevin_Rodriguez_Sanchez_CV_HealthTech.docx" download data-es="Descargar CV (EN) ↓" data-ru="Скачать резюме (EN) ↓">Download CV ↓</a></nav>
 <a class="cta" href="mailto:rodriguezsanchezk077@gmail.com" data-es="Escríbeme ↗" data-ru="Связаться ↗">Get in touch ↗</a></header>
 <main>
 <div id="top">
-<div class="lines"></div>
-<svg class="portrait" preserveAspectRatio="xMidYMax meet" viewBox="92 28 332 328" role="img" aria-label="Kevin Rodríguez Sánchez"><clipPath id="cut"><path d="M98 356Q102 330 104 302Q108 267 127 249L191 218L196 214Q209 188 218 187L209 153Q198 160 197 129Q197 110 204 120Q196 85 205 76L203 74Q214 64 218 55Q226 50 235 43Q246 37 254 38Q267 35 283 43Q294 50 304 60L301 63Q309 67 312 73Q325 85 311 122Q322 116 314 145Q311 159 302 158L292 186Q299 187 313 214L381 245Q402 264 406 308L413 356Z"/></clipPath><image href="assets/kevin.webp" width="512" height="512" clip-path="url(#cut)"/></svg>
+<figure class="portrait"><img src="assets/kevin.webp" alt="Kevin Rodríguez Sánchez" width="1024" height="1024"></figure>
 <div class="intro"><h1><span data-es="Ingeniero" data-ru="Биомедицинский">Biomedical</span><br><span data-es="biomédico" data-ru="инженер">Engineer</span></h1>
 <p data-es="Ayudo a las clínicas a resolver problemas cotidianos con productos digitales. Llevo más de siete años en tecnología sanitaria, desde las ventas B2B hasta el desarrollo y la implementación clínica." data-ru="Я помогаю клиникам решать повседневные задачи с помощью цифровых продуктов. Более семи лет работаю в сфере медицинских технологий, от B2B-продаж до разработки и внедрения решений в клиниках.">I help clinics turn everyday problems into digital products. Over 7 years in healthtech, I’ve worked across B2B sales, product development and clinical implementation.</p></div>
-<address><img src="assets/sign.webp" alt="Kevin’s signature" data-es="Firma de Kevin" data-ru="Подпись Кевина">Kevin Rodríguez Sánchez<br><a href="mailto:rodriguezsanchezk077@gmail.com">rodriguezsanchezk077@gmail.com</a><br><a href="tel:+79810285838">+7 981 028 5838</a></address>
+<address><img src="assets/sign.svg" alt="Kevin’s signature" data-es="Firma de Kevin" data-ru="Подпись Кевина">Kevin Rodríguez Sánchez<br><a href="mailto:rodriguezsanchezk077@gmail.com">rodriguezsanchezk077@gmail.com</a><br><a href="tel:+79810285838">+7 981 028 5838</a></address>
 </div>
 <section id="expertise"><aside>01. <span data-es="Experiencia" data-ru="Опыт">Expertise</span></aside><article>
 <img class="symbol" src="assets/logo.png" alt=""><h2 data-es="Más de 7 años en tecnología sanitaria." data-ru="Более 7 лет в медицинских технологиях.">7+ years in healthtech.</h2>
@@ -41,14 +44,11 @@
 </main>
 <footer id="contact"><img src="assets/banner.webp" alt="Engineering intelligent healthcare solutions" data-es="Desarrollo de soluciones inteligentes para la salud" data-ru="Разработка интеллектуальных решений для здравоохранения"><div><h2 data-es="Hablemos." data-ru="Давайте обсудим ваш проект.">Let’s talk.</h2><a href="mailto:rodriguezsanchezk077@gmail.com">rodriguezsanchezk077@gmail.com ↗</a><br><a href="tel:+79810285838">+7 981 028 5838</a><p><a href="https://www.linkedin.com/in/kevinsanchezr/">LinkedIn ↗</a>　<a href="https://github.com/kevinsanchezr">GitHub ↗</a></p></div></footer>
 <script>
-const menu=document.querySelector('button'),nav=document.querySelector('nav');
-function toggle(open){nav.classList.toggle('visible',open);menu.setAttribute('aria-expanded',open);menu.textContent=(open?'× ':'☰ ')+labels[language.value][open?1:0]}
+const menu=document.querySelector('[aria-controls]'),nav=document.querySelector('nav');
+function toggle(open){nav.classList.toggle('visible',open);menu.setAttribute('aria-expanded',open);menu.textContent=(open?'× ':'☰ ')+labels[document.documentElement.lang][open?1:0]}
 menu.onclick=()=>toggle(!nav.classList.contains('visible'));
 nav.onclick=()=>toggle(false);
 document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
-const lines=document.querySelector('.lines');
-[44,29,23,32,11,24,0,14,26,12,5,18,1,8,12,4,16,9,6,1].forEach((v,i)=>{
-const line=document.createElement('i');line.style.cssText='margin-left:'+v+'%;opacity:'+([.15,.42,.12,.7,.2,.3,.92,.12,.35,.09][i%10]);lines.append(line)})
 const language=document.querySelector('#language');
 const labels={
  en:['Menu','Close','Language','Biomedical Engineer'],
@@ -60,7 +60,7 @@ const translations=Array.from(document.querySelectorAll('[data-es]'),element=>{
  return {element,property,en:element[property],es:element.dataset.es,ru:element.dataset.ru};
 });
 function applyLanguage(code){
- language.value=code;
+ for(const button of language.children)button.setAttribute('aria-pressed',button.value===code);
  document.documentElement.lang=code;
  document.title='Kevin Rodríguez Sánchez — '+labels[code][3];
  language.setAttribute('aria-label',labels[code][2]);
@@ -70,8 +70,10 @@ function applyLanguage(code){
 let initial='en';
 try{initial=localStorage.getItem('portfolio.language') || initial}catch{}
 applyLanguage(Object.hasOwn(labels,initial)?initial:'en');
-language.onchange=()=>{
- applyLanguage(language.value);
- try{localStorage.setItem('portfolio.language',language.value)}catch{}
+language.onclick=event=>{
+ const code=event.target.value;
+ if(!code)return;
+ applyLanguage(code);
+ try{localStorage.setItem('portfolio.language',code)}catch{}
 };
 </script></html>
