@@ -345,14 +345,14 @@ html:has(dialog[open]){overflow:hidden}
 .stories figcaption{align-self:center;padding:22px clamp(22px,3vw,44px)}
 .stories .preview{position:relative;border:none;border-radius:0;height:100%;width:100%}
 .stories img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stories .brigade img{height:156%;top:-29%}
+.stories .brigade img{height:156%;top:-29%;object-position:left center}
 .stories .lab-media{display:grid;grid-template-rows:48% 1fr;gap:3px}
 .stories .lab img{object-position:50% 25%}
 @media(max-width:760px){
  .stories figure{--panel:clamp(205px,62vw,300px);grid-template-columns:1fr;grid-template-rows:var(--panel) 1fr;height:calc(var(--panel) + 350px)}
  .stories figcaption{align-self:start;padding:22px}
  .stories img{object-position:50% 30%}
- .stories .brigade img{object-position:center}
+ .stories .brigade img{object-position:left center}
  .stories .lab-media{grid-template-rows:1fr;grid-template-columns:58% 1fr}
 }
 @media(max-width:365px){
