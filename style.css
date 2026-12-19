@@ -331,3 +331,11 @@ html:has(dialog[open]){overflow:hidden}
 .adni .preview{width:100%;max-width:350px;justify-self:center}
 }
 .study-content .tech,#research .tech{font-size:14px;line-height:1.5;color:#555;margin:12px 0 0;letter-spacing:-.01em}.tech+.link{display:inline-block;margin-top:14px}
+#expertise h3{margin-top:36px;font-size:clamp(23px,2vw,30px)}
+#expertise p{font-size:clamp(17px,1.35vw,20px);max-width:66ch;margin:14px 0}
+#expertise .stats{margin-top:24px;padding:20px 0 24px;border-bottom:var(--rule)}
+.stats span{white-space:nowrap}
+@media(max-width:520px){
+ #expertise .stats{font-size:clamp(26px,8vw,36px)}
+ #expertise small{font-size:13px}
+}
