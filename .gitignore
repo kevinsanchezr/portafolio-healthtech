@@ -1,5 +1,7 @@
 /*
 !/.gitignore
+!/CNAME
 !/index.html
-!/style.css
 !/assets/
+.DS_Store
+Thumbs.db
