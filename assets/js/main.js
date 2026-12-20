@@ -13,6 +13,7 @@ function toggle(open){
   });
  }
  nav.classList.toggle('visible',open);
+ nav.inert=compact.matches && !open;
  shade.hidden=!open;
  document.documentElement.classList.toggle('menu-open',open);
  document.querySelector('main').inert=open;
