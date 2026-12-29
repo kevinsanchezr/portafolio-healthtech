@@ -64,6 +64,25 @@ document.querySelectorAll('.viewer').forEach(viewer=>{
 const track=viewer.querySelector('.track');
 const count=track.children.length;
 const counter=viewer.querySelector('.controls output');
+if(viewer.classList.contains('stories')){
+ const mobile=matchMedia('(max-width:760px)');
+ function fitStory(){
+  const width=track.clientWidth;
+  if(!mobile.matches || !width){
+   track.style.removeProperty('height');
+   track.style.removeProperty('overflow-y');
+   return;
+  }
+  const index=Math.max(0,Math.min(count-1,Math.round(track.scrollLeft/width)));
+  track.style.overflowY='hidden';
+  track.style.height=track.children[index].offsetHeight+'px';
+ }
+ const observer=new ResizeObserver(fitStory);
+ for(const story of track.children)observer.observe(story);
+ mobile.addEventListener('change',fitStory);
+ track.addEventListener('scroll',fitStory,{passive:true});
+ fitStory();
+}
 function updateCounter(){
  const index=Math.round(track.scrollLeft/track.clientWidth);
  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(count).padStart(2,'0');
