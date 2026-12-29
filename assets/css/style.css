@@ -361,8 +361,10 @@ html:has(dialog[open]){overflow:hidden}
 .stories .lab-media{display:grid;grid-template-rows:48% 1fr;gap:3px}
 .stories .lab img{object-position:50% 25%}
 @media(max-width:760px){
- .stories figure{--panel:clamp(205px,62vw,300px);grid-template-columns:1fr;grid-template-rows:var(--panel) auto;height:auto;align-self:start}
- .stories figcaption{align-self:start;padding:22px}
+ .stories figure{--panel:clamp(205px,62vw,300px);grid-template-columns:1fr;grid-template-rows:var(--panel) auto;height:auto;align-content:start}
+ /* Only the current story contributes to the track's natural height. */
+ .stories figure:not([aria-current]){contain:size}
+ .stories figcaption{align-self:start;padding:22px 22px 20px}
  .stories img{object-position:50% 30%}
  .stories .brigade img{object-position:left center}
  .stories .lab-media{grid-template-rows:1fr;grid-template-columns:58% 1fr}

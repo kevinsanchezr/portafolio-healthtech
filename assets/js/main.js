@@ -46,7 +46,8 @@ const translations=Array.from(document.querySelectorAll('[data-es]'),element=>{
 function applyLanguage(code){
  for(const button of language.children)button.setAttribute('aria-pressed',button.value===code);
  document.documentElement.lang=code;
- document.title='Kevin Rodríguez Sánchez — '+labels[code][3];
+ const name=code==='en'?'Kevin Rodriguez Sanchez':'Kevin Rodríguez Sánchez';
+ document.title=name+' — '+labels[code][3];
  language.setAttribute('aria-label',labels[code][2]);
  for(const item of translations)item.element[item.property]=item[code];
  toggle(nav.classList.contains('visible'));
@@ -64,27 +65,17 @@ document.querySelectorAll('.viewer').forEach(viewer=>{
 const track=viewer.querySelector('.track');
 const count=track.children.length;
 const counter=viewer.querySelector('.controls output');
-if(viewer.classList.contains('stories')){
- const mobile=matchMedia('(max-width:760px)');
- function fitStory(){
-  const width=track.clientWidth;
-  if(!mobile.matches || !width){
-   track.style.removeProperty('height');
-   track.style.removeProperty('overflow-y');
-   return;
-  }
-  const index=Math.max(0,Math.min(count-1,Math.round(track.scrollLeft/width)));
-  track.style.overflowY='hidden';
-  track.style.height=track.children[index].offsetHeight+'px';
- }
- const observer=new ResizeObserver(fitStory);
- for(const story of track.children)observer.observe(story);
- mobile.addEventListener('change',fitStory);
- track.addEventListener('scroll',fitStory,{passive:true});
- fitStory();
-}
+const stories=viewer.classList.contains('stories');
 function updateCounter(){
  const index=Math.round(track.scrollLeft/track.clientWidth);
+ if(stories){
+  const current=track.querySelector('[aria-current]');
+  const next=track.children[index];
+  if(next && current!==next){
+   current?.removeAttribute('aria-current');
+   next.setAttribute('aria-current','true');
+  }
+ }
  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(count).padStart(2,'0');
 }
 function advance(step){
