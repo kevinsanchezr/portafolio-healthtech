@@ -65,17 +65,8 @@ document.querySelectorAll('.viewer').forEach(viewer=>{
 const track=viewer.querySelector('.track');
 const count=track.children.length;
 const counter=viewer.querySelector('.controls output');
-const stories=viewer.classList.contains('stories');
 function updateCounter(){
  const index=Math.round(track.scrollLeft/track.clientWidth);
- if(stories){
-  const current=track.querySelector('[aria-current]');
-  const next=track.children[index];
-  if(next && current!==next){
-   current?.removeAttribute('aria-current');
-   next.setAttribute('aria-current','true');
-  }
- }
  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(count).padStart(2,'0');
 }
 function advance(step){
